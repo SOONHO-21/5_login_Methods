@@ -13,7 +13,7 @@
 
     include "../include/db_connect.php";
 
-    $hash_pw = password_hash($pass, PASSWORD_DEFAULT);
+    $hash_pw = hash('sha256', $pass);
 
     function generatePublicId() {
         return substr(bin2hex(random_bytes(10)), 0, 10);
